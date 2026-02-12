@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-/* --- Styling unchanged --- */
 :root {
     --primary: #004d25;
     --gold: #d4af37;
@@ -25,6 +24,11 @@ body {
     justify-content: center;
     align-items: flex-start;
     padding: 50px 20px;
+    animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
 }
 .main-wrapper {
     max-width: 900px;
@@ -33,17 +37,40 @@ body {
     border-radius: 25px;
     box-shadow: var(--shadow);
     padding: 50px 40px;
+    animation: slideUp 0.8s ease-out;
 }
-h2 { font-family: 'Playfair Display', serif; color: var(--primary); margin-bottom: 20px; }
+@keyframes slideUp {
+    from {transform: translateY(40px); opacity:0;}
+    to {transform: translateY(0); opacity:1;}
+}
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.logo img {
+    max-width: 120px;
+    transition: transform 0.4s;
+}
+.logo img:hover {
+    transform: scale(1.05);
+}
+h2 { font-family: 'Playfair Display', serif; color: var(--primary); margin-bottom: 20px; text-align:center; }
 .section-title { font-size: 0.8rem; font-weight: 700; color: var(--gold); margin: 25px 0 10px; text-transform: uppercase; }
 .input-box { position: relative; margin-bottom: 20px; }
-.input-box i { position: absolute; left: 15px; top: 42px; color: var(--primary); opacity:0.6; }
+.input-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary); opacity:0.6; }
 input, textarea, select {
     width: 100%;
     padding: 12px 15px 12px 45px;
     border-radius: var(--radius);
     border: 2px solid #eee;
     font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 8px rgba(0,77,37,0.2);
+    outline:none;
 }
 .btn-submit {
     width: 100%;
@@ -60,10 +87,13 @@ input, textarea, select {
     justify-content: center;
     align-items: center;
     gap: 10px;
+    transition: all 0.4s ease;
 }
 .btn-submit:hover {
     background: var(--gold);
     color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(212,175,55,0.4);
 }
 .fee-badge {
     display: inline-block;
@@ -75,15 +105,20 @@ input, textarea, select {
     font-weight: bold;
     margin-bottom: 20px;
 }
+.hidden { display:none; opacity:0; transition: opacity 0.5s ease; }
+.visible { display:block; opacity:1; transition: opacity 0.5s ease; }
 </style>
 </head>
 <body>
 
 <div class="main-wrapper">
+    <div class="logo">
+        <img src="napps-logo.png" alt="NAPPS Ogun Logo">
+    </div>
     <h2>Register Your School or Executive</h2>
-    <p>Fill out the form below to join the official NAPPS Ogun State directory.</p>
+    <p style="text-align:center;">Fill out the form below to join the official NAPPS Ogun State directory.</p>
 
-    <form id="registerForm" name="registerForm" method="POST">
+    <form id="registerForm" name="registerForm" method="POST" enctype="multipart/form-data">
         <span class="section-title">Choose Registration Type</span>
         <div class="input-box">
             <i class="fas fa-users"></i>
@@ -95,25 +130,25 @@ input, textarea, select {
         </div>
 
         <!-- SCHOOL FIELDS -->
-        <div id="schoolFields" style="display:none;">
+        <div id="schoolFields" class="hidden">
             <span class="section-title">School Details</span>
-            <div class="input-box"><i class="fas fa-school"></i><input type="text" name="school_name" placeholder="School Name"></div>
-            <div class="input-box"><i class="fas fa-map-marked-alt"></i><textarea name="address" placeholder="Full School Address"></textarea></div>
-            <div class="input-box"><i class="fas fa-phone"></i><input type="tel" name="phone" placeholder="Phone Number"></div>
+            <div class="input-box"><i class="fas fa-school"></i><input type="text" name="school_name" placeholder="School Name" required></div>
+            <div class="input-box"><i class="fas fa-map-marked-alt"></i><textarea name="address" placeholder="Full School Address" required></textarea></div>
+            <div class="input-box"><i class="fas fa-phone"></i><input type="tel" name="phone" placeholder="Phone Number" required></div>
             <div class="input-box"><i class="fas fa-envelope"></i><input type="email" name="email" placeholder="School Email (Optional)"></div>
             <div class="input-box"><i class="fas fa-globe"></i><input type="url" name="website" placeholder="School Website (Optional)"></div>
-            <div class="input-box"><i class="fas fa-camera-retro"></i><input type="url" name="image_url" placeholder="School Image/Logo URL"></div>
+            <div class="input-box"><i class="fas fa-camera-retro"></i><input type="file" name="image_file" accept="image/*"></div>
             <div class="input-box"><i class="fas fa-user"></i><input type="text" name="proprietor_name" placeholder="Proprietor's Name"></div>
             <div class="input-box"><i class="fas fa-info-circle"></i><textarea name="about" placeholder="Short description about the school"></textarea></div>
             <div class="fee-badge">One-time Listing Fee: ₦3,000</div>
         </div>
 
         <!-- EXECUTIVE FIELDS -->
-        <div id="execFields" style="display:none;">
+        <div id="execFields" class="hidden">
             <span class="section-title">Executive Details</span>
-            <div class="input-box"><i class="fas fa-user-tie"></i><input type="text" name="exec_name" placeholder="Full Name"></div>
-            <div class="input-box"><i class="fas fa-id-badge"></i><input type="text" name="role" placeholder="Role (President, Secretary, etc.)"></div>
-            <div class="input-box"><i class="fas fa-camera-retro"></i><input type="url" name="exec_image" placeholder="Profile Image URL"></div>
+            <div class="input-box"><i class="fas fa-user-tie"></i><input type="text" name="exec_name" placeholder="Full Name" required></div>
+            <div class="input-box"><i class="fas fa-id-badge"></i><input type="text" name="role" placeholder="Role (President, Secretary, etc.)" required></div>
+            <div class="input-box"><i class="fas fa-camera-retro"></i><input type="file" name="exec_image_file" accept="image/*"></div>
             <div class="input-box"><i class="fas fa-quote-left"></i><textarea name="quote" placeholder="Quote / Message"></textarea></div>
         </div>
 
@@ -125,36 +160,41 @@ input, textarea, select {
 
 <script>
 function toggleFields(value){
-    document.getElementById('schoolFields').style.display = value === 'school' ? 'block' : 'none';
-    document.getElementById('execFields').style.display = value === 'executive' ? 'block' : 'none';
+    const school = document.getElementById('schoolFields');
+    const exec = document.getElementById('execFields');
+    if(value === 'school'){
+        school.classList.remove('hidden'); school.classList.add('visible');
+        exec.classList.remove('visible'); exec.classList.add('hidden');
+    } else if(value === 'executive'){
+        exec.classList.remove('hidden'); exec.classList.add('visible');
+        school.classList.remove('visible'); school.classList.add('hidden');
+    } else {
+        school.classList.add('hidden'); exec.classList.add('hidden');
+    }
 }
 
 document.getElementById("registerForm").addEventListener("submit", async function(e){
-    e.preventDefault();
-    const form = e.target;
-    const formData = new FormData(form);
+  e.preventDefault();
+  const form = e.target;
+  const formData = new FormData(form);
 
-    try {
-        const response = await fetch("/.netlify/functions/sync-schools", {
-            method: "POST",
-            body: JSON.stringify({ data: Object.fromEntries(formData) }),
-            headers: { "Content-Type": "application/json" }
-        });
+  try {
+    const response = await fetch("/.netlify/functions/sync-schools", {
+      method: "POST",
+      body: formData // ✅ send raw FormData (includes files)
+    });
 
-        if (response.ok) {
-            alert("Registration submitted successfully!");
-            form.reset();
-            toggleFields(""); // hide fields
-        } else {
-            const err = await response.json();
-            alert("Error: " + (err.error || "Submission failed"));
-        }
-    } catch (err) {
-        console.error(err);
-        alert("Network error. Please try again.");
+    if (response.ok) {
+      window.location.href = "thank-you.html";
+    } else {
+      window.location.href = "index.html"; // back home if failed
     }
+  } catch (err) {
+    console.error(err);
+    window.location.href = "index.html";
+  }
 });
 </script>
-
 </body>
+
 </html>
