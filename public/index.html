@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NAPPS Ogun State | Official Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE VARIABLES & RESET --- */
+        :root {
+            --primary: #004d25;       /* Deep Green */
+            --primary-light: #006b35;
+            --gold: #d4af37;          /* Luxury Gold */
+            --gold-hover: #b8952d;
+            --dark: #0a0a0a;
+            --light: #f4f7f5;
+            --white: #ffffff;
+            --shadow: 0 15px 30px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: #333; overflow-x: hidden; }
+
+        /* --- 2. ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- 3. HEADER (Glassmorphism) --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo img { height: 45px; }
+        .logo div { display: flex; flex-direction: column; }
+        .logo h2 { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.6rem; line-height: 1; }
+        .logo span { font-size: 0.75rem; color: var(--gold); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+        nav { display: flex; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.9rem; transition: var(--transition); position: relative; }
+        nav a:hover { color: var(--primary); }
+        nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--gold); transition: 0.3s; }
+        nav a:hover::after { width: 100%; }
+
+        .btn-register {
+            background: var(--primary); color: white !important;
+            padding: 12px 28px; border-radius: 50px; font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0, 77, 37, 0.2);
+            transition: var(--transition); border: none;
+        }
+        .btn-register:hover { transform: translateY(-3px); background: var(--gold); box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3); }
+
+        /* --- 4. HERO SECTION --- */
+        .hero {
+            position: relative; padding: 120px 20px 140px; text-align: center;
+            background: linear-gradient(rgba(0, 46, 22, 0.85), rgba(0, 20, 10, 0.9)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe1?q=80&w=1600') center/cover fixed;
+            color: white; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 20px; animation: fadeInUp 1s ease; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; animation: fadeInUp 1.2s ease; }
+        
+        .search-container { 
+            background: white; padding: 8px; border-radius: 50px; 
+            max-width: 650px; margin: 0 auto; display: flex; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); 
+            animation: fadeInUp 1.4s ease;
+        }
+        .search-container input { 
+            flex: 1; border: none; outline: none; padding: 15px 30px; 
+            font-size: 1rem; border-radius: 50px; color: #333;
+        }
+        .search-container button { 
+            background: var(--gold); border: none; width: 55px; height: 55px; 
+            border-radius: 50%; color: var(--primary); cursor: pointer; font-size: 1.2rem; transition: 0.3s;
+        }
+        .search-container button:hover { transform: rotate(90deg); background: var(--primary); color: white; }
+
+        /* --- 5. FEATURED SLIDER --- */
+        .featured-box {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1); 
+            margin: -70px auto 80px; position: relative; z-index: 10;
+            max-width: 1100px; min-height: 350px; width: 90%;
+            display: none; /* Hidden until loaded */
+        }
+        #featuredSchool { transition: opacity 0.5s ease-in-out; }
+
+        /* --- 6. DIRECTORY GRID --- */
+        section { padding: 60px 5%; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header span { color: var(--gold); font-weight: 700; letter-spacing: 2px; font-size: 0.9rem; display: block; margin-bottom: 10px; }
+        .section-header h2 { font-family: 'Playfair Display'; color: var(--primary); font-size: 2.5rem; }
+        
+        .schools { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        
+        .school-card { 
+            background: white; border-radius: var(--radius); overflow: hidden; 
+            box-shadow: var(--shadow); transition: var(--transition); 
+            border: 1px solid rgba(0,0,0,0.03); position: relative;
+        }
+        .school-card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(0,77,37,0.15); }
+        .school-card img { width: 100%; height: 220px; object-fit: cover; background: #eee; transition: 0.5s; }
+        .school-card:hover img { transform: scale(1.05); }
+        .school-card .info { padding: 30px; }
+        .school-card h3 { color: var(--primary); margin-bottom: 10px; font-family: 'Playfair Display'; font-size: 1.4rem; }
+        .school-card p { color: #666; font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; }
+        
+        .btn-call {
+            display: inline-block; margin-top: 20px; padding: 10px 25px;
+            border: 2px solid var(--primary); border-radius: 30px;
+            color: var(--primary); text-decoration: none; font-weight: 700;
+            transition: 0.3s;
+        }
+        .btn-call:hover { background: var(--primary); color: white; }
+
+        mark { background: var(--gold-light); color: var(--primary); padding: 0 4px; border-radius: 4px; }
+
+        /* --- 7. STATS COUNTER --- */
+        #stats { background: var(--primary); color: white; text-align: center; padding: 100px 5%; position: relative; overflow: hidden; }
+        #stats::before { content:''; position: absolute; top:0; left:0; width:100%; height:100%; background: url('https://www.transparenttextures.com/patterns/cubes.png'); opacity: 0.1; }
+        
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+        .stat-item h2 { font-size: 3.5rem; font-family: 'Playfair Display'; color: var(--gold); margin: 10px 0; }
+        .stat-item p { text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; opacity: 0.8; }
+
+        /* --- 8. FOOTER (ATMOSPHERE) --- */
+        footer { background: var(--dark); color: #bdc3c7; padding: 80px 5% 30px; border-top: 5px solid var(--gold); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin-bottom: 60px; }
+        
+        .footer-brand h2 { color: white; font-family: 'Playfair Display'; font-size: 2rem; }
+        .footer-brand span { color: var(--gold); }
+        .footer-title { color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1.5px; }
+        
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: #bdc3c7; text-decoration: none; transition: 0.3s; display: flex; align-items: center; gap: 10px; }
+        .footer-links a:hover { color: var(--gold); transform: translateX(5px); }
+
+        .developer-credit {
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .atmosphere-brand { font-weight: 800; letter-spacing: 2px; color: white; text-decoration: none; font-size: 0.8rem; }
+        .atmosphere-brand span { color: var(--gold); font-size: 1.2rem; }
+
+        /* --- MOBILE MENU --- */
+        #mobile {
+            position: fixed; top: 0; right: -100%; height: 100vh; width: 300px;
+            background: var(--primary-dark); padding: 30px; transition: 0.4s;
+            z-index: 2000; display: flex; flex-direction: column; color: white;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        }
+        #mobile.active { right: 0; }
+        .menu-btn { display: none; font-size: 24px; color: var(--primary); cursor: pointer; }
+
+        @media(max-width: 900px) {
+            nav { display: none; }
+            .menu-btn { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="images/napps-logo.png" alt="NAPPS" onerror="this.style.display='none'">
+        <div>
+            <h2>NAPPS</h2>
+            <span>Ogun State Chapter</span>
+        </div>
+    </div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#directory">Directory</a>
+        <a href="#">Unified Exams</a>
+        <a href="#">Constitution</a>
+        <a href="#">Zonal Chapters</a>
+        <a href="register.html" class="btn-register">Register School</a>
+    </nav>
+    <div class="menu-btn" onclick="toggleMobile(true)"><i class="fas fa-bars"></i></div>
+</header>
+
+<div id="mobile">
+    <div onclick="toggleMobile(false)" style="align-self: flex-end; font-size: 30px; color: var(--gold); cursor: pointer;">&times;</div>
+    <div style="margin-top:40px;">
+        <a href="#" style="color:white; display:block; padding:15px 0; text-decoration:none;">Home</a>
+        <a href="#directory" style="color:white; display:block; padding:15px 0; text-decoration:none;">Find School</a>
+        <a href="#" style="color:white; display:block; padding:15px 0; text-decoration:none;">Unified Exams</a>
+        <a href="register.html" style="color:var(--gold); display:block; padding:15px 0; text-decoration:none; font-weight:bold;">Register School</a>
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Quality Education Starts Here</h1>
+    <p>The official verified directory of standard-setting private schools in Ogun State.</p>
+    <div class="search-container">
+        <input type="text" id="search" placeholder="Search School Name, Location, or Town..." onkeyup="debounceSearch()">
+        <button><i class="fas fa-search"></i></button>
+    </div>
+</section>
+
+<div class="featured-box" id="featuredContainer">
+    <div id="featuredSchool" style="padding: 40px; display:flex; gap:40px; align-items:center; flex-wrap: wrap;">
+        </div>
+</div>
+
+<section id="stats">
+    <div class="stat-grid">
+        <div class="stat-item reveal">
+            <i class="fas fa-school" style="font-size: 2rem; color: var(--gold-hover); margin-bottom:10px;"></i>
+            <h2 class="counter" data-target="1250">0</h2>
+            <p>Verified Schools</p>
+        </div>
+        <div class="stat-item reveal">
+            <i class="fas fa-map-marked-alt" style="font-size: 2rem; color: var(--gold-hover); margin-bottom:10px;"></i>
+            <h2 class="counter" data-target="20">0</h2>
+            <p>Zonal Chapters</p>
+        </div>
+        <div class="stat-item reveal">
+            <i class="fas fa-user-graduate" style="font-size: 2rem; color: var(--gold-hover); margin-bottom:10px;"></i>
+            <h2 class="counter" data-target="50000">0</h2>
+            <p>Students Enrolled</p>
+        </div>
+        <div class="stat-item reveal">
+            <i class="fas fa-award" style="font-size: 2rem; color: var(--gold-hover); margin-bottom:10px;"></i>
+            <h2 class="counter" data-target="35">0</h2>
+            <p>Years of Excellence</p>
+        </div>
+    </div>
+</section>
+
+<section id="directory">
+    <div class="section-header reveal">
+        <span>ACADEMIC EXCELLENCE</span>
+        <h2>Member Directory</h2>
+        <p style="margin-top:10px; color:#666;">Browse verified institutions dedicated to moral and academic integrity.</p>
+    </div>
+    <div class="schools" id="schools">
+        </div>
+</section>
+
+<section id="president" style="background: white;">
+    <div id="pres-wrapper" class="reveal" style="max-width:1000px; margin:0 auto; display:flex; gap:50px; align-items:center; flex-wrap:wrap;">
+        <img src="" alt="President" id="pres-img" style="width:300px; border-radius:15px; border-left:10px solid var(--gold); display:none; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+        <div class="pres-content" style="flex:1;">
+            <span style="color:var(--gold); font-weight:700; letter-spacing:1px;">NAPPS OGUN STATE PRESIDENT</span>
+            <h3 id="pres-name" style="font-family:'Playfair Display'; font-size:2.2rem; color:var(--primary); margin:15px 0;"></h3>
+            <p id="pres-quote" style="font-style:italic; line-height:1.9; color:#555; font-size:1.1rem; border-left: 3px solid #eee; padding-left: 20px;"></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h2>NAPPS <span>OGUN</span></h2>
+            <p style="margin-top:20px; line-height:1.8;">The apex body of private school owners in Ogun State. Dedicated to maintaining the highest standards of education for every child in the Gateway State.</p>
+        </div>
+
+        <div>
+            <h4 class="footer-title">The Organization</h4>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> State Executives</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Board of Trustees</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> NAPPS Constitution</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Membership Benefits</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="footer-title">Portal Access</h4>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Unified Exams</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Result Checker</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Dues Payment</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Contact Secretariat</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="developer-credit">
+        <p style="font-size:0.85rem;">&copy; 2026 NAPPS Ogun State Chapter. All Rights Reserved.</p>
+        <a href="#" class="atmosphere-brand">
+            ENGINEERED BY ATMOSPHERE<span>.</span>
+        </a>
+    </div>
+</footer>
+
+<script>
+// --- GLOBAL STATE ---
+let allSchools = [];
+
+// --- 1. INITIALIZATION ---
+async function initPortal() {
+    await loadPresident();
+    await loadSchools(); 
+    setupObservers();
+}
+
+// --- 2. POWER LOGIC (Load & Filter) ---
+async function loadSchools() {
+    try {
+        const res = await fetch('schools.json');
+        const allData = await res.json();
+        
+        // FILTER: Only show schools that are 'verified'
+        // Schools with "status": "pending" (unpaid) are hidden
+        allSchools = allData.filter(school => school.status === "verified");
+        
+        renderSchools(allSchools);
+        if (allSchools.length > 0) {
+            startFeaturedSlider();
+        }
+    } catch (err) {
+        console.error("Error loading schools:", err);
+        document.getElementById("schools").innerHTML = "<p>Directory temporarily unavailable.</p>";
+    }
+}
+
+// --- 3. LOAD PRESIDENT ---
+async function loadPresident() {
+    try {
+        const res = await fetch('president.json');
+        const p = await res.json();
+        const img = document.getElementById("pres-img");
+        img.src = p.image;
+        img.style.display = "block";
+        document.getElementById("pres-name").textContent = p.name;
+        document.getElementById("pres-quote").textContent = `"${p.quote}"`;
+    } catch (err) { console.error(err); }
+}
+
+// --- 4. RENDER DIRECTORY ---
+function renderSchools(data) {
+    const container = document.getElementById("schools");
+    container.innerHTML = "";
+    
+    if(data.length === 0) {
+        container.innerHTML = "<p style='grid-column:1/-1; text-align:center;'>No matching schools found.</p>";
+        return;
+    }
+
+    data.forEach((school, index) => {
+        const card = document.createElement("div");
+        card.className = "school-card reveal"; // Add reveal class for animation
+        // Stagger animation delay slightly for cool effect
+        card.style.transitionDelay = `${index * 50}ms`;
+
+        if(school.newlyAdded) card.style.borderTop = "4px solid var(--gold)";
+        
+        card.innerHTML = `
+            <img src="https://via.placeholder.com/400x200?text=Loading..." data-src="${school.image}" class="lazy" alt="${school.school}">
+            <div class="info">
+                <h3>${school.school}</h3>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--gold); margin-right:5px;"></i> ${school.location}</p>
+                <p>${school.about.substring(0, 100)}...</p>
+                <a href="tel:${school.phone}" class="btn-call">
+                    <i class="fas fa-phone"></i> Contact School
+                </a>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+    
+    lazyLoadImages();
+    refreshObservers(); // Re-attach scroll animations
+}
+
+// --- 5. SEARCH ENGINE ---
+let timeout = null;
+function debounceSearch() {
+    clearTimeout(timeout);
+    timeout = setTimeout(searchSchool, 300);
+}
+
+function searchSchool() {
+    const input = document.getElementById("search").value.toLowerCase();
+    const filtered = allSchools.filter(s => 
+        s.school.toLowerCase().includes(input) || 
+        s.location.toLowerCase().includes(input)
+    );
+    renderSchools(filtered);
+
+    // Highlight Logic
+    if(input.length > 1) {
+        document.querySelectorAll(".school-card .info").forEach(info => {
+            const regex = new RegExp(`(${input})`, "gi");
+            info.innerHTML = info.innerHTML.replace(regex, "<mark>$1</mark>");
+        });
+    }
+}
+
+// --- 6. FEATURED SLIDER ---
+function startFeaturedSlider() {
+    const box = document.getElementById("featuredContainer");
+    const container = document.getElementById("featuredSchool");
+    box.style.display = "block";
+
+    let featuredList = allSchools.filter(s => s.newlyAdded).concat(allSchools);
+    let index = 0;
+
+    function rotate() {
+        const s = featuredList[index];
+        container.style.opacity = 0;
+        setTimeout(() => {
+            container.innerHTML = `
+                <img src="${s.image}" style="width:100%; max-width:450px; border-radius:15px; height:280px; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
+                <div style="flex:1; min-width:300px;">
+                    <span style="color:var(--gold); font-weight:bold; letter-spacing:1px; display:block; margin-bottom:10px;">FEATURED INSTITUTION</span>
+                    <h2 style="font-family:'Playfair Display'; font-size:2.5rem; color:var(--primary); line-height:1.2;">${s.school}</h2>
+                    <p style="margin:20px 0; font-size:1.1rem; color:#555;">${s.about}</p>
+                    <a href="tel:${s.phone}" style="background:var(--primary); color:white; padding:12px 35px; border-radius:30px; text-decoration:none; display:inline-block; font-weight:600; box-shadow:0 10px 20px rgba(0,77,37,0.2);">Inquire Now</a>
+                </div>
+            `;
+            container.style.opacity = 1;
+        }, 500);
+        index = (index + 1) % featuredList.length;
+    }
+    rotate();
+    setInterval(rotate, 7000);
+}
+
+// --- 7. ANIMATIONS & OBSERVERS ---
+function setupObservers() {
+    // Reveal Elements on Scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    // Stats Counter
+    const statsSection = document.querySelector('#stats');
+    const statsObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            runCounters();
+            statsObserver.unobserve(statsSection);
+        }
+    }, { threshold: 0.5 });
+    
+    if(statsSection) statsObserver.observe(statsSection);
+}
+
+function refreshObservers() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+function runCounters() {
+    document.querySelectorAll('.counter').forEach(counter => {
+        counter.innerText = '0';
+        const updateCounter = () => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const increment = target / 50; 
+
+            if (count < target) {
+                counter.innerText = `${Math.ceil(count + increment)}`;
+                setTimeout(updateCounter, 25);
+            } else {
+                counter.innerText = target.toLocaleString() + "+";
+            }
+        };
+        updateCounter();
+    });
+}
+
+function lazyLoadImages() {
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.remove("lazy");
+                obs.unobserve(img);
+            }
+        });
+    });
+    document.querySelectorAll("img.lazy").forEach(i => observer.observe(i));
+}
+
+function toggleMobile(open) {
+    document.getElementById('mobile').classList.toggle('active', open);
+}
+
+window.onload = initPortal;
+</script>
+</body>
+</html>

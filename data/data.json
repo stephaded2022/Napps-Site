@@ -1,0 +1,18 @@
+[
+  {
+    "school": "Bright Future Academy",
+    "location": "Abeokuta",
+    "phone": "08012345678",
+    "image": "images/school1.jpg",
+    "about": "Quality basic education with modern facilities.",
+    "website": "https://brightfutureacademy.com"
+  },
+  {
+    "school": "Excellent Scholars School",
+    "location": "Sagamu",
+    "phone": "08098765432",
+    "image": "images/school2.jpg",
+    "about": "Raising future leaders through excellence.",
+    "website": "https://excellentscholars.com"
+  }
+]
