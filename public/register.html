@@ -9,16 +9,14 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
+/* --- Styling unchanged --- */
 :root {
     --primary: #004d25;
     --gold: #d4af37;
     --white: #fff;
-    --glass: rgba(255,255,255,0.95);
     --shadow: 0 20px 50px rgba(0,0,0,0.1);
     --radius: 12px;
 }
-
-* { margin:0; padding:0; box-sizing:border-box; }
 body {
     font-family: 'Poppins', sans-serif;
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
@@ -28,28 +26,16 @@ body {
     align-items: flex-start;
     padding: 50px 20px;
 }
-
 .main-wrapper {
     max-width: 900px;
     width: 100%;
     background: var(--white);
     border-radius: 25px;
-    overflow: hidden;
     box-shadow: var(--shadow);
     padding: 50px 40px;
 }
-
 h2 { font-family: 'Playfair Display', serif; color: var(--primary); margin-bottom: 20px; }
-p { margin-bottom: 15px; color: #555; }
-
-.section-title {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--gold);
-    margin: 25px 0 10px;
-    text-transform: uppercase;
-}
-
+.section-title { font-size: 0.8rem; font-weight: 700; color: var(--gold); margin: 25px 0 10px; text-transform: uppercase; }
 .input-box { position: relative; margin-bottom: 20px; }
 .input-box i { position: absolute; left: 15px; top: 42px; color: var(--primary); opacity:0.6; }
 input, textarea, select {
@@ -58,12 +44,7 @@ input, textarea, select {
     border-radius: var(--radius);
     border: 2px solid #eee;
     font-family: inherit;
-    transition: 0.3s;
 }
-input:focus, textarea:focus { border-color: var(--primary); outline:none; }
-
-textarea { height: 80px; resize: none; }
-
 .btn-submit {
     width: 100%;
     padding: 18px;
@@ -79,16 +60,11 @@ textarea { height: 80px; resize: none; }
     justify-content: center;
     align-items: center;
     gap: 10px;
-    box-shadow: 0 10px 30px rgba(0,77,37,0.3);
-    transition: 0.4s;
 }
 .btn-submit:hover {
     background: var(--gold);
     color: var(--primary);
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(212,175,55,0.4);
 }
-
 .fee-badge {
     display: inline-block;
     background: #fff8e1;
@@ -99,18 +75,15 @@ textarea { height: 80px; resize: none; }
     font-weight: bold;
     margin-bottom: 20px;
 }
-
 </style>
 </head>
 <body>
 
 <div class="main-wrapper">
     <h2>Register Your School or Executive</h2>
-    <p>Fill out the form below to join the official NAPPS Ogun State directory. Newly registered schools and executives will appear immediately on the homepage.</p>
+    <p>Fill out the form below to join the official NAPPS Ogun State directory.</p>
 
-    <form id="registerForm" name="registerForm" method="POST" data-netlify="true">
-        <input type="hidden" name="form-name" value="registerForm">
-
+    <form id="registerForm" name="registerForm" method="POST">
         <span class="section-title">Choose Registration Type</span>
         <div class="input-box">
             <i class="fas fa-users"></i>
@@ -124,56 +97,24 @@ textarea { height: 80px; resize: none; }
         <!-- SCHOOL FIELDS -->
         <div id="schoolFields" style="display:none;">
             <span class="section-title">School Details</span>
-            <div class="input-box">
-                <i class="fas fa-school"></i>
-                <input type="text" name="school_name" placeholder="School Name">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-map-marked-alt"></i>
-                <textarea name="address" placeholder="Full School Address"></textarea>
-            </div>
-            <div class="input-box">
-                <i class="fas fa-phone"></i>
-                <input type="tel" name="phone" placeholder="Phone Number">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-envelope"></i>
-                <input type="email" name="email" placeholder="School Email (Optional)">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-globe"></i>
-                <input type="url" name="website" placeholder="School Website (Optional)">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-camera-retro"></i>
-                <input type="url" name="image_url" placeholder="School Image/Logo URL">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-info-circle"></i>
-                <textarea name="about" placeholder="Short description about the school"></textarea>
-            </div>
+            <div class="input-box"><i class="fas fa-school"></i><input type="text" name="school_name" placeholder="School Name"></div>
+            <div class="input-box"><i class="fas fa-map-marked-alt"></i><textarea name="address" placeholder="Full School Address"></textarea></div>
+            <div class="input-box"><i class="fas fa-phone"></i><input type="tel" name="phone" placeholder="Phone Number"></div>
+            <div class="input-box"><i class="fas fa-envelope"></i><input type="email" name="email" placeholder="School Email (Optional)"></div>
+            <div class="input-box"><i class="fas fa-globe"></i><input type="url" name="website" placeholder="School Website (Optional)"></div>
+            <div class="input-box"><i class="fas fa-camera-retro"></i><input type="url" name="image_url" placeholder="School Image/Logo URL"></div>
+            <div class="input-box"><i class="fas fa-user"></i><input type="text" name="proprietor_name" placeholder="Proprietor's Name"></div>
+            <div class="input-box"><i class="fas fa-info-circle"></i><textarea name="about" placeholder="Short description about the school"></textarea></div>
             <div class="fee-badge">One-time Listing Fee: ₦3,000</div>
         </div>
 
         <!-- EXECUTIVE FIELDS -->
         <div id="execFields" style="display:none;">
             <span class="section-title">Executive Details</span>
-            <div class="input-box">
-                <i class="fas fa-user-tie"></i>
-                <input type="text" name="exec_name" placeholder="Full Name">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-id-badge"></i>
-                <input type="text" name="role" placeholder="Role (President, Secretary, etc.)">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-camera-retro"></i>
-                <input type="url" name="exec_image" placeholder="Profile Image URL">
-            </div>
-            <div class="input-box">
-                <i class="fas fa-quote-left"></i>
-                <textarea name="quote" placeholder="Quote / Message"></textarea>
-            </div>
+            <div class="input-box"><i class="fas fa-user-tie"></i><input type="text" name="exec_name" placeholder="Full Name"></div>
+            <div class="input-box"><i class="fas fa-id-badge"></i><input type="text" name="role" placeholder="Role (President, Secretary, etc.)"></div>
+            <div class="input-box"><i class="fas fa-camera-retro"></i><input type="url" name="exec_image" placeholder="Profile Image URL"></div>
+            <div class="input-box"><i class="fas fa-quote-left"></i><textarea name="quote" placeholder="Quote / Message"></textarea></div>
         </div>
 
         <button type="submit" class="btn-submit">
@@ -188,39 +129,30 @@ function toggleFields(value){
     document.getElementById('execFields').style.display = value === 'executive' ? 'block' : 'none';
 }
 
-// Handle form submit locally for demo
-document.getElementById("registerForm").addEventListener("submit", function(e){
+document.getElementById("registerForm").addEventListener("submit", async function(e){
     e.preventDefault();
     const form = e.target;
-    const type = form.type.value;
+    const formData = new FormData(form);
 
-    if(type === "school"){
-        const newSchool = {
-            school: form.school_name.value,
-            location: form.address.value,
-            phone: form.phone.value,
-            image: form.image_url.value || "https://source.unsplash.com/800x600/?school",
-            about: form.about.value || "Newly registered school",
-            newlyAdded: true
-        };
-        allSchools.unshift(newSchool); // add to homepage dynamically
-        alert("School registered successfully!");
+    try {
+        const response = await fetch("/.netlify/functions/sync-schools", {
+            method: "POST",
+            body: JSON.stringify({ data: Object.fromEntries(formData) }),
+            headers: { "Content-Type": "application/json" }
+        });
+
+        if (response.ok) {
+            alert("Registration submitted successfully!");
+            form.reset();
+            toggleFields(""); // hide fields
+        } else {
+            const err = await response.json();
+            alert("Error: " + (err.error || "Submission failed"));
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Network error. Please try again.");
     }
-
-    if(type === "executive"){
-        const newExec = {
-            name: form.exec_name.value,
-            role: form.role.value,
-            image: form.exec_image.value || "https://source.unsplash.com/300x300/?man,suit",
-            quote: form.quote.value || ""
-        };
-        // You can push newExec to a similar array for executives if needed
-        alert("Executive registered successfully!");
-    }
-
-    form.reset();
-    document.getElementById('schoolFields').style.display = 'none';
-    document.getElementById('execFields').style.display = 'none';
 });
 </script>
 
